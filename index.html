@@ -727,7 +727,7 @@
         note ? `*Catatan:* ${note}` : ''
       ].filter(Boolean).join('\n');
 
-      const wa = String(appState.config.WhatsApp || '6281278901234').replace(/[^0-9]/g, '');
+      const wa = getWaNumber();
       window.open(`https://wa.me/${wa}?text=${encodeURIComponent(message)}`, '_blank');
     }
 
