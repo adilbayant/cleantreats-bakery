@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanTreats Bakery & Kitchen | Manisnya Hidup Tanpa Rasa Cemas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            sage: {
+              50: '#F2F6F3',
+              100: '#E1ECE4',
+              200: '#C4D9CA',
+              500: '#4F7759',
+              600: '#3B5E44',
+              700: '#2D4934',
+            },
+            cocoa: '#3E2F28'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream text-cocoa font-sans antialiased selection:bg-sage-200">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sage-200/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <a href="#beranda" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-full bg-sage-600 text-white flex items-center justify-center shadow-sm">
+          <i class="fa-solid fa-leaf text-lg"></i>
+        </div>
+        <div>
+          <span id="navBrandName" class="font-serif font-bold text-xl text-sage-700 block leading-none">CleanTreats</span>
+          <span class="text-[11px] tracking-widest uppercase text-sage-500 font-semibold">Bakery & Kitchen</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-cocoa/80">
+        <a href="#beranda" class="hover:text-sage-600 transition">Beranda</a>
+        <a href="#keunggulan" class="hover:text-sage-600 transition">Mengapa Kami</a>
+        <a href="#menu" class="hover:text-sage-600 transition">Menu Favorit</a>
+        <a href="#nutrisi" class="hover:text-sage-600 transition">Nilai Gizi</a>
+        <a href="#testimoni" class="hover:text-sage-600 transition">Testimoni</a>
+        <a href="#order" class="hover:text-sage-600 transition">Cara Order</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="toggleCartModal()" class="relative p-2.5 rounded-full bg-sage-100 text-sage-700 hover:bg-sage-200 transition" aria-label="Keranjang">
+          <i class="fa-solid fa-basket-shopping"></i>
+          <span id="cartBadge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center">0</span>
+        </button>
+        <a href="#menu" class="bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm transition">
+          Pesan Sekarang
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: HERO HEADER -->
+  <section id="beranda" class="py-12 md:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-6 space-y-6">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold tracking-wide uppercase">
+          <i class="fa-solid fa-seedling"></i> 100% Bebas Gluten & Zero Refined Sugar
+        </span>
+        <h1 id="heroTitle" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-sage-700 leading-tight">
+          Manisnya Hidup Tanpa Rasa Cemas
+        </h1>
+        <p id="heroSubtitle" class="text-base sm:text-lg text-cocoa/80 leading-relaxed">
+          Pelopor Healthy & Medical-Friendly Bakery di Palembang. Dibuat dari tepung MOCAF alami dan pemanis daun Stevia 0% indeks glikemik sehingga aman untuk diabetes & diet sehat.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#menu" class="bg-sage-600 hover:bg-sage-700 text-white font-semibold px-7 py-3.5 rounded-full shadow-md transition inline-flex items-center gap-2">
+            <span>Lihat Menu Sehat</span>
+            <i class="fa-solid fa-arrow-down text-xs"></i>
+          </a>
+          <a id="heroWaBtn" href="https://wa.me/6281278901234" target="_blank" class="bg-white hover:bg-sage-50 text-sage-700 border border-sage-300 font-semibold px-7 py-3.5 rounded-full transition inline-flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-lg text-green-600"></i>
+            <span>Konsultasi & Order WA</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-sage-200/70">
+          <div>
+            <p class="font-serif font-bold text-2xl text-sage-700">0% GI</p>
+            <p class="text-xs text-cocoa/70">Pemanis Stevia Alami</p>
+          </div>
+          <div>
+            <p class="font-serif font-bold text-2xl text-sage-700">100%</p>
+            <p class="text-xs text-cocoa/70">Tepung MOCAF Lokal</p>
+          </div>
+          <div>
+            <p class="font-serif font-bold text-2xl text-sage-700">Fresh</p>
+            <p class="text-xs text-cocoa/70">Dipanggang Tiap Hari</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-6">
+        <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-sage-100 aspect-[16/10]">
+          <img id="heroImage" src="https://lh3.googleusercontent.com/d/1so7LR-AbWGJ6sdBXGT8-8fsw3hkGoKW2" alt="CleanTreats Bakery & Kitchen Hero" class="w-full h-full object-cover" />
+          <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-sm px-4 py-3 rounded-2xl shadow-md flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-sage-700">Guilt-Free Delight in Every Bite</p>
+              <p class="text-[11px] text-cocoa/70">Dilengkapi label Nutrition Facts terukur</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: KEUNGGULAN KAMI -->
+  <section id="keunggulan" class="py-16 bg-white border-y border-sage-200/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-500">Keunggulan Kami</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-700 mt-2">Mengapa Memilih CleanTreats?</h2>
+        <p class="text-sm sm:text-base text-cocoa/75 mt-3">Setiap resep dirancang dengan bahan alami pilihan agar aman bagi pejuang gula darah maupun pencinta gaya hidup sehat.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-7 rounded-3xl bg-cream border border-sage-200/70 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-sage-600 text-white flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-wheat-awn-circle-exclamation"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-sage-700 mb-2">100% Bebas Gluten (MOCAF)</h3>
+          <p class="text-sm text-cocoa/80 leading-relaxed">Menggunakan tepung singkong fermentasi (MOCAF) yang ringan di pencernaan, tinggi serat alami, dan menghasilkan tekstur kue tetap lembut.</p>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-cream border border-sage-200/70 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-sage-600 text-white flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-leaf"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-sage-700 mb-2">Manis Alami Stevia (0% GI)</h3>
+          <p class="text-sm text-cocoa/80 leading-relaxed">Tanpa gula pasir refinasi. Ekstrak daun stevia memberikan rasa manis nikmat tanpa memicu lonjakan gula darah (*sugar spike*).</p>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-cream border border-sage-200/70 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-sage-600 text-white flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-clipboard-check"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-sage-700 mb-2">Nutrition Facts Transparan</h3>
+          <p class="text-sm text-cocoa/80 leading-relaxed">Setiap kemasan mencantumkan takaran kalori, karbohidrat, dan serat secara jujur sehingga Anda bisa ngemil dengan terukur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: MENU ANDALAN (DINAMIS DARI GOOGLE SHEETS) -->
+  <section id="menu" class="py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sage-500">Menu Andalan</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-700 mt-1">Varian Menu Sehat Terfavorit</h2>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div id="categoryFilters" class="flex flex-wrap gap-2">
+          <button onclick="filterMenu('Semua')" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-sage-600 text-white transition">Semua</button>
+          <button onclick="filterMenu('Best Seller')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-sage-700 border border-sage-200 hover:bg-sage-50 transition">Best Seller</button>
+          <button onclick="filterMenu('Dessert Box')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-sage-700 border border-sage-200 hover:bg-sage-50 transition">Dessert Box</button>
+          <button onclick="filterMenu('Hampers')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-sage-700 border border-sage-200 hover:bg-sage-50 transition">Hampers</button>
+        </div>
+      </div>
+
+      <!-- Loading Indicator -->
+      <div id="menuLoader" class="text-center py-12">
+        <i class="fa-solid fa-circle-notch fa-spin text-3xl text-sage-600"></i>
+        <p class="text-sm text-cocoa/70 mt-2">Memuat katalog menu segar dari dapur kami...</p>
+      </div>
+
+      <!-- Grid Kartu Menu -->
+      <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: TRANSPARANSI GIZI -->
+  <section id="nutrisi" class="py-16 bg-sage-50 border-y border-sage-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-5">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-md border-2 border-cocoa/90 max-w-sm mx-auto">
+          <h3 class="font-serif text-2xl font-bold text-cocoa border-b-4 border-cocoa pb-2">Nutrition Facts</h3>
+          <p class="text-xs text-cocoa/70 mt-1 border-b border-cocoa/30 pb-2">Rata-rata per 1 sajian (Stevia Fudgy Brownies)</p>
+          <div class="divide-y divide-cocoa/20 text-sm">
+            <div class="py-2.5 flex justify-between font-bold text-base">
+              <span>Energi Total</span>
+              <span>145 kkal</span>
+            </div>
+            <div class="py-2 flex justify-between">
+              <span>Karbohidrat Total</span>
+              <span class="font-semibold">12 g</span>
+            </div>
+            <div class="py-2 flex justify-between">
+              <span>Serat Pangan</span>
+              <span class="font-semibold text-sage-600">3.5 g</span>
+            </div>
+            <div class="py-2 flex justify-between">
+              <span>Gula Refinasi</span>
+              <span class="font-bold text-sage-700">0 g (Stevia)</span>
+            </div>
+            <div class="py-2 flex justify-between">
+              <span>Indeks Glikemik</span>
+              <span class="font-bold text-sage-700">Rendah (Low GI)</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-cocoa/60 mt-3 pt-2 border-t border-cocoa/30">
+            *Klik tombol <strong>"Info Gizi"</strong> pada masing-masing kartu menu untuk melihat detail nutrisi tiap produk.
+          </p>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 space-y-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-500">Transparansi Gizi</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-700">Kandungan Gizi Jujur & Terukur</h2>
+        <p class="text-cocoa/80 leading-relaxed">
+          Kami memahami bahwa bagi penyintas diabetes maupun Anda yang sedang menjalani program diet, kejelasan komposisi adalah kunci ketenangan.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+          <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-sage-200/70">
+            <i class="fa-solid fa-check-circle text-sage-600 mt-1"></i>
+            <div>
+              <h4 class="font-bold text-sm text-sage-700">Daun Stevia Alami</h4>
+              <p class="text-xs text-cocoa/70 mt-0.5">0 kalori, tidak menaikkan kadar glukosa darah.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-sage-200/70">
+            <i class="fa-solid fa-check-circle text-sage-600 mt-1"></i>
+            <div>
+              <h4 class="font-bold text-sm text-sage-700">Tepung MOCAF</h4>
+              <p class="text-xs text-cocoa/70 mt-0.5">Bebas gluten alami dari singkong pilihan.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-sage-200/70">
+            <i class="fa-solid fa-check-circle text-sage-600 mt-1"></i>
+            <div>
+              <h4 class="font-bold text-sm text-sage-700">Kacang Almond Panggang</h4>
+              <p class="text-xs text-cocoa/70 mt-0.5">Sumber lemak baik & protein nabati.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-sage-200/70">
+            <i class="fa-solid fa-check-circle text-sage-600 mt-1"></i>
+            <div>
+              <h4 class="font-bold text-sm text-sage-700">Rolled Oat Utuh</h4>
+              <p class="text-xs text-cocoa/70 mt-0.5">Membantu rasa kenyang lebih lama.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: TESTIMONI PELANGGAN -->
+  <section id="testimoni" class="py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-500">Testimoni Pelanggan</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-700 mt-2">Cerita Mereka yang Menikmati Kembali Rasa Manis</h2>
+      </div>
+
+      <div id="testimoniGrid" class="grid md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: CARA ORDER & FOOTER -->
+  <section id="order" class="py-16 bg-sage-700 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
+      <span class="inline-block px-4 py-1 rounded-full bg-white/15 text-sage-100 text-xs font-semibold uppercase tracking-wider">
+        Cara Order & Pengiriman Palembang
+      </span>
+      <h2 class="font-serif text-3xl sm:text-5xl font-bold">Ngemil Tenang Mulai Hari Ini</h2>
+      <p class="text-sage-100 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+        Pilih menu sehat favoritmu langsung dari katalog di atas atau konsultasikan kebutuhan diet dan hampers keluarga melalui WhatsApp kami.
+      </p>
+
+      <div class="grid sm:grid-cols-3 gap-4 text-left pt-4 pb-4">
+        <div class="bg-white/10 backdrop-blur-sm p-5 rounded-2xl border border-white/15">
+          <span class="w-8 h-8 rounded-full bg-white text-sage-700 font-bold text-sm flex items-center justify-center mb-3">1</span>
+          <h3 class="font-bold text-base">Pilih Varian Sehat</h3>
+          <p class="text-xs text-sage-100/85 mt-1">Klik tombol "+ Keranjang" pada menu favorit Anda di halaman ini.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm p-5 rounded-2xl border border-white/15">
+          <span class="w-8 h-8 rounded-full bg-white text-sage-700 font-bold text-sm flex items-center justify-center mb-3">2</span>
+          <h3 class="font-bold text-base">Kirim Pesanan ke WA</h3>
+          <p class="text-xs text-sage-100/85 mt-1">Isi nama & alamat pengiriman Palembang, pesanan otomatis terformat ke WhatsApp.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm p-5 rounded-2xl border border-white/15">
+          <span class="w-8 h-8 rounded-full bg-white text-sage-700 font-bold text-sm flex items-center justify-center mb-3">3</span>
+          <h3 class="font-bold text-base">Dipanggang & Diantar</h3>
+          <p class="text-xs text-sage-100/85 mt-1">Kue dipanggang segar dan dikirim aman ke rumah Anda atau orang tersayang.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4">
+        <button onclick="toggleCartModal()" class="bg-white text-sage-700 hover:bg-cream font-bold px-8 py-4 rounded-full shadow-lg transition inline-flex items-center gap-2">
+          <i class="fa-solid fa-basket-shopping"></i>
+          <span>Buka Keranjang Pesanan</span>
+        </button>
+        <a id="footerWaBtn" href="https://wa.me/6281278901234" target="_blank" class="bg-green-600 hover:bg-green-500 text-white font-bold px-8 py-4 rounded-full shadow-lg transition inline-flex items-center gap-2">
+          <i class="fa-brands fa-whatsapp text-xl"></i>
+          <span>Chat WhatsApp Langsung</span>
+        </a>
+      </div>
+
+      <div class="pt-10 mt-10 border-t border-white/15 text-xs text-sage-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p id="footerAddress"><i class="fa-solid fa-location-dot mr-1"></i> Lorok Pakjo, Palembang, Sumatera Selatan</p>
+        <p>© 2026 CleanTreats Bakery & Kitchen • Guilt-Free Delight in Every Bite</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL INFO GIZI (NUTRITION FACTS) -->
+  <div id="nutritionModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeNutritionModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-cream text-cocoa hover:bg-sage-100 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Informasi Nilai Gizi</span>
+      <h3 id="modalProductName" class="font-serif text-2xl font-bold text-cocoa mt-1">Nama Produk</h3>
+      <p id="modalProductBadge" class="text-xs text-sage-600 font-medium mt-1 mb-4"></p>
+
+      <div class="border-2 border-cocoa rounded-2xl p-4 space-y-2 text-sm">
+        <div class="flex justify-between font-bold border-b-2 border-cocoa pb-2">
+          <span>Energi / Kalori</span>
+          <span id="modalKalori">-</span>
+        </div>
+        <div class="flex justify-between border-b border-cocoa/20 py-1.5">
+          <span>Karbohidrat Total</span>
+          <span id="modalKarbo" class="font-semibold">-</span>
+        </div>
+        <div class="flex justify-between border-b border-cocoa/20 py-1.5">
+          <span>Gula</span>
+          <span id="modalGula" class="font-bold text-sage-700">-</span>
+        </div>
+        <div class="flex justify-between py-1.5">
+          <span>Serat Pangan</span>
+          <span id="modalSerat" class="font-semibold text-sage-700">-</span>
+        </div>
+      </div>
+
+      <button id="modalAddCartBtn" class="w-full mt-5 bg-sage-600 hover:bg-sage-700 text-white font-semibold py-3 rounded-full transition">
+        + Tambah ke Keranjang
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL KERANJANG & CHECKOUT WHATSAPP -->
+  <div id="cartModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-sage-200 pb-4">
+        <h3 class="font-serif text-2xl font-bold text-sage-700">Keranjang Sehat Anda</h3>
+        <button onclick="toggleCartModal()" class="w-9 h-9 rounded-full bg-cream text-cocoa hover:bg-sage-100 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="py-4 space-y-3"></div>
+
+      <div class="border-t border-sage-200 pt-4 space-y-3">
+        <div class="flex justify-between font-bold text-lg text-sage-700">
+          <span>Total Estimasi</span>
+          <span id="cartTotal">Rp0</span>
+        </div>
+
+        <div class="space-y-2 pt-2">
+          <input id="custName" type="text" placeholder="Nama Lengkap Anda" class="w-full px-4 py-2.5 rounded-xl border border-sage-200 text-sm focus:outline-none focus:border-sage-600" />
+          <input id="custAddress" type="text" placeholder="Alamat Pengiriman (Area Palembang)" class="w-full px-4 py-2.5 rounded-xl border border-sage-200 text-sm focus:outline-none focus:border-sage-600" />
+          <input id="custNote" type="text" placeholder="Catatan (misal: kartu ucapan / tingkat kemanisan)" class="w-full px-4 py-2.5 rounded-xl border border-sage-200 text-sm focus:outline-none focus:border-sage-600" />
+        </div>
+
+        <button onclick="checkoutWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 rounded-full shadow-md transition flex items-center justify-center gap-2 mt-2">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Kirim Pesanan via WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA (/exec)
+    // =========================================================================
+    const GAS_WEB_APP_URL = 'PASTE_URL_WEB_APP_GOOGLE_SCRIPT_ANDA_DI_SINI';
+
+    // Data Fallback jika URL Apps Script belum diisi atau offline
+    const FALLBACK_DATA = {
+      config: {
+        Brand_Name: 'CleanTreats Bakery & Kitchen',
+        Hero_Title: 'Manisnya Hidup Tanpa Rasa Cemas',
+        Hero_Subtitle: 'Pelopor Healthy & Medical-Friendly Bakery di Palembang. 100% Bebas Gluten, Tanpa Gula Pasir Refinasi, Menggunakan Stevia & Tepung MOCAF.',
+        Hero_Image_URL: 'https://lh3.googleusercontent.com/d/1so7LR-AbWGJ6sdBXGT8-8fsw3hkGoKW2',
+        WhatsApp: '6281278901234',
+        Alamat: 'Lorok Pakjo, Palembang, Sumatera Selatan'
+      },
+      menu: [
+        {
+          ID: 'MENU-01',
+          Kategori: 'Best Seller',
+          Nama_Produk: 'Stevia Fudgy Brownies',
+          Harga: 65000,
+          Deskripsi: 'Brownies cokelat murni bertekstur fudgy dan lembap dengan taburan almond panggang renyah.',
+          Keunggulan: 'Bebas Gluten • Zero Refined Sugar • Low GI',
+          Kalori: '145 kkal',
+          Karbohidrat: '12 g',
+          Gula: '0 g (Stevia)',
+          Serat: '3.5 g',
+          Image_URL: 'https://lh3.googleusercontent.com/d/1gGtvScy-CYNLd1hRnSrbUS-j7eMdOSUU',
+          Status: 'Tersedia'
+        },
+        {
+          ID: 'MENU-02',
+          Kategori: 'Best Seller',
+          Nama_Produk: 'Almond Crunchy Cookies',
+          Harga: 45000,
+          Deskripsi: 'Cookies renyah dari tepung MOCAF lokal dengan taburan irisan almond panggang melimpah.',
+          Keunggulan: 'Bebas Gluten • Rendah Glikemik • Tinggi Serat',
+          Kalori: '120 kkal',
+          Karbohidrat: '10 g',
+          Gula: '0 g (Stevia)',
+          Serat: '2.8 g',
+          Image_URL: 'https://lh3.googleusercontent.com/d/1Mn5vwbiPhIziBlUBfmFrwx12O9RdsDOW',
+          Status: 'Tersedia'
+        },
+        {
+          ID: 'MENU-03',
+          Kategori: 'Dessert Box',
+          Nama_Produk: 'Oat Almond Dessert Box',
+          Harga: 48000,
+          Deskripsi: 'Lapisan oat panggang renyah, cokelat ganache stevia, dan krim almond gurih yang lembut.',
+          Keunggulan: 'Kaya Serat • Tanpa Gula Pasir • Dingin & Segar',
+          Kalori: '180 kkal',
+          Karbohidrat: '16 g',
+          Gula: '0 g (Stevia)',
+          Serat: '4.2 g',
+          Image_URL: 'https://lh3.googleusercontent.com/d/1prvgSa-bD6qr5ZRzp2jlKwZPutKBhlY4',
+          Status: 'Tersedia'
+        },
+        {
+          ID: 'MENU-04',
+          Kategori: 'Hampers',
+          Nama_Produk: 'Kado Sehat Keluarga',
+          Harga: 145000,
+          Deskripsi: 'Paket hantaran sehat berisi pilihan brownies, cookies, dan kartu informasi gizi dalam boks kraft ramah lingkungan.',
+          Keunggulan: 'Ramah Diabetes • Kemasan Eksklusif • Kartu Gizi',
+          Kalori: '135 kkal',
+          Karbohidrat: '11 g',
+          Gula: '0 g (Stevia)',
+          Serat: '3.2 g',
+          Image_URL: 'https://lh3.googleusercontent.com/d/1y9ZibYw3085LgSMnlKhvtz1U8AHgH6gh',
+          Status: 'Tersedia'
+        }
+      ],
+      testimoni: [
+        {
+          ID: 'TESTI-01',
+          Nama: 'Ibu Ratna Sari',
+          Peran: 'Penyintas Diabetes • Palembang',
+          Ulasan: 'Akhirnya bisa makan brownies cokelat yang lembut tanpa cemas gula darah naik. Manis stevianya pas dan tidak pahit.',
+          Rating: 5
+        },
+        {
+          ID: 'TESTI-02',
+          Nama: 'dr. Andini Putri',
+          Peran: 'Praktisi Kesehatan • Palembang',
+          Ulasan: 'Sangat terbantu dengan adanya label Nutrition Facts di tiap kemasan. Jadi mudah menghitung asupan kalori harian pasien maupun keluarga.',
+          Rating: 5
+        },
+        {
+          ID: 'TESTI-03',
+          Nama: 'Rizky Pratama',
+          Peran: 'Pegiat Olahraga & Diet Sehat',
+          Ulasan: 'Oat Almond Dessert Box dan Almond Cookies-nya jadi penyelamat jam ngemil sore. Renyah, mengenyangkan, dan bebas gluten!',
+          Rating: 5
+        }
+      ]
+    };
+
+    let appState = {
+      config: FALLBACK_DATA.config,
+      menu: [],
+      testimoni: [],
+      cart: []
+    };
+
+    function formatRupiah(num) {
+      return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    async function initApp() {
+      let data = FALLBACK_DATA;
+
+      if (GAS_WEB_APP_URL && GAS_WEB_APP_URL.startsWith('https://script.google.com')) {
+        try {
+          const response = await fetch(GAS_WEB_APP_URL);
+          const json = await response.json();
+          if (json.status === 'success') {
+            data = json;
+          }
+        } catch (err) {
+          console.warn('Menggunakan data lokal karena gagal terhubung ke Apps Script:', err);
+        }
+      }
+
+      appState.config = { ...FALLBACK_DATA.config, ...(data.config || {}) };
+      appState.menu = (data.menu && data.menu.length > 0) ? data.menu : FALLBACK_DATA.menu;
+      appState.testimoni = (data.testimoni && data.testimoni.length > 0) ? data.testimoni : FALLBACK_DATA.testimoni;
+
+      applyConfig();
+      renderMenu('Semua');
+      renderTestimoni();
+    }
+
+    function applyConfig() {
+      const c = appState.config;
+      if (c.Hero_Title) document.getElementById('heroTitle').textContent = c.Hero_Title;
+      if (c.Hero_Subtitle) document.getElementById('heroSubtitle').textContent = c.Hero_Subtitle;
+      if (c.Hero_Image_URL) document.getElementById('heroImage').src = c.Hero_Image_URL;
+      if (c.Alamat) document.getElementById('footerAddress').innerHTML = `<i class="fa-solid fa-location-dot mr-1"></i> ${c.Alamat}`;
+      const wa = String(c.WhatsApp || '6281278901234').replace(/[^0-9]/g, '');
+      document.getElementById('heroWaBtn').href = `https://wa.me/${wa}`;
+      document.getElementById('footerWaBtn').href = `https://wa.me/${wa}`;
+    }
+
+    function renderMenu(category) {
+      document.getElementById('menuLoader').classList.add('hidden');
+      const grid = document.getElementById('menuGrid');
+      const filtered = category === 'Semua'
+        ? appState.menu
+        : appState.menu.filter(m => String(m.Kategori).toLowerCase() === category.toLowerCase());
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white rounded-3xl overflow-hidden border border-sage-200/70 shadow-xs hover:shadow-lg transition flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[4/3] bg-sage-100 overflow-hidden">
+              <img src="${item.Image_URL}" alt="${item.Nama_Produk}" class="w-full h-full object-cover hover:scale-105 transition duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-sage-700 text-[11px] font-bold shadow-xs">
+                ${item.Kategori}
+              </span>
+            </div>
+            <div class="p-5">
+              <p class="text-[11px] font-semibold text-sage-600 mb-1">${item.Keunggulan || ''}</p>
+              <h3 class="font-serif text-xl font-bold text-cocoa">${item.Nama_Produk}</h3>
+              <p class="text-xs text-cocoa/75 mt-2 line-clamp-2 leading-relaxed">${item.Deskripsi || ''}</p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-2">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-bold text-lg text-sage-700">${formatRupiah(item.Harga)}</span>
+              <button onclick="openNutritionModal('${item.ID}')" class="text-xs font-semibold text-sage-600 hover:text-sage-700 underline">
+                Info Gizi
+              </button>
+            </div>
+            <button onclick="addToCart('${item.ID}')" class="w-full bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold py-2.5 rounded-full transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-plus text-xs"></i>
+              <span>Tambah Pesanan</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterMenu(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.textContent.trim() === category) {
+          btn.classList.remove('bg-white', 'text-sage-700', 'border', 'border-sage-200');
+          btn.classList.add('bg-sage-600', 'text-white');
+        } else {
+          btn.classList.add('bg-white', 'text-sage-700', 'border', 'border-sage-200');
+          btn.classList.remove('bg-sage-600', 'text-white');
+        }
+      });
+      renderMenu(category);
+    }
+
+    function renderTestimoni() {
+      const grid = document.getElementById('testimoniGrid');
+      grid.innerHTML = appState.testimoni.map(t => `
+        <div class="bg-white p-7 rounded-3xl border border-sage-200/70 shadow-xs space-y-4">
+          <div class="flex text-amber-400 text-sm gap-1">
+            ${'<i class="fa-solid fa-star"></i>'.repeat(Number(t.Rating || 5))}
+          </div>
+          <p class="text-sm text-cocoa/85 italic leading-relaxed">"${t.Ulasan}"</p>
+          <div class="pt-2 border-t border-sage-100">
+            <p class="font-bold text-sm text-sage-700">${t.Nama}</p>
+            <p class="text-xs text-cocoa/60">${t.Peran}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openNutritionModal(id) {
+      const item = appState.menu.find(m => m.ID === id);
+      if (!item) return;
+      document.getElementById('modalProductName').textContent = item.Nama_Produk;
+      document.getElementById('modalProductBadge').textContent = item.Keunggulan || '';
+      document.getElementById('modalKalori').textContent = item.Kalori || '-';
+      document.getElementById('modalKarbo').textContent = item.Karbohidrat || '-';
+      document.getElementById('modalGula').textContent = item.Gula || '-';
+      document.getElementById('modalSerat').textContent = item.Serat || '-';
+      document.getElementById('modalAddCartBtn').onclick = () => {
+        addToCart(item.ID);
+        closeNutritionModal();
+      };
+      document.getElementById('nutritionModal').classList.remove('hidden');
+    }
+
+    function closeNutritionModal() {
+      document.getElementById('nutritionModal').classList.add('hidden');
+    }
+
+    function addToCart(id) {
+      const item = appState.menu.find(m => m.ID === id);
+      if (!item) return;
+      const existing = appState.cart.find(c => c.ID === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        appState.cart.push({ ...item, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const idx = appState.cart.findIndex(c => c.ID === id);
+      if (idx === -1) return;
+      appState.cart[idx].qty += delta;
+      if (appState.cart[idx].qty <= 0) {
+        appState.cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = appState.cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('cartBadge');
+      if (totalQty > 0) {
+        badge.textContent = totalQty;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const container = document.getElementById('cartItemsContainer');
+      if (appState.cart.length === 0) {
+        container.innerHTML = `<p class="text-sm text-center text-cocoa/60 py-6">Keranjang Anda masih kosong. Silakan pilih camilan sehat favorit Anda!</p>`;
+        document.getElementById('cartTotal').textContent = 'Rp0';
+        return;
+      }
+
+      let totalPrice = 0;
+      container.innerHTML = appState.cart.map(item => {
+        const subtotal = Number(item.Harga) * item.qty;
+        totalPrice += subtotal;
+        return `
+          <div class="flex items-center justify-between bg-cream p-3 rounded-2xl">
+            <div>
+              <p class="font-bold text-sm text-cocoa">${item.Nama_Produk}</p>
+              <p class="text-xs text-sage-700 font-semibold">${formatRupiah(item.Harga)} x ${item.qty}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="changeQty('${item.ID}', -1)" class="w-7 h-7 rounded-full bg-white border border-sage-200 text-xs font-bold">-</button>
+              <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+              <button onclick="changeQty('${item.ID}', 1)" class="w-7 h-7 rounded-full bg-sage-600 text-white text-xs font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartTotal').textContent = formatRupiah(totalPrice);
+    }
+
+    function toggleCartModal() {
+      updateCartUI();
+      document.getElementById('cartModal').classList.toggle('hidden');
+    }
+
+    function checkoutWhatsApp() {
+      if (appState.cart.length === 0) {
+        alert('Silakan pilih minimal 1 produk terlebih dahulu.');
+        return;
+      }
+      const name = document.getElementById('custName').value.trim() || 'Pelanggan';
+      const address = document.getElementById('custAddress').value.trim() || 'Palembang';
+      const note = document.getElementById('custNote').value.trim();
+
+      let total = 0;
+      const lines = appState.cart.map((item, i) => {
+        const sub = Number(item.Harga) * item.qty;
+        total += sub;
+        return `${i + 1}. ${item.Nama_Produk} (${item.qty}x) - ${formatRupiah(sub)}`;
+      });
+
+      const message = [
+        `Halo *CleanTreats Bakery & Kitchen*, saya ingin memesan:`,
+        ``,
+        ...lines,
+        ``,
+        `*Total Estimasi:* ${formatRupiah(total)}`,
+        `*Nama:* ${name}`,
+        `*Alamat:* ${address}`,
+        note ? `*Catatan:* ${note}` : ''
+      ].filter(Boolean).join('\n');
+
+      const wa = String(appState.config.WhatsApp || '6281278901234').replace(/[^0-9]/g, '');
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(message)}`, '_blank');
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
