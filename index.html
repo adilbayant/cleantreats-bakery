@@ -527,16 +527,24 @@
       renderTestimoni();
     }
 
+        function getWaNumber() {
+      const c = appState.config || {};
+      const rawWa = c.whatsapp_number || c.WhatsApp || FALLBACK_DATA.config.WhatsApp;
+      return String(rawWa).replace(/[^0-9]/g, '');
+    }
+
     function applyConfig() {
       const c = appState.config;
-      if (c.Hero_Title) document.getElementById('heroTitle').textContent = c.Hero_Title;
-      if (c.Hero_Subtitle) document.getElementById('heroSubtitle').textContent = c.Hero_Subtitle;
-      if (c.Hero_Image_URL) document.getElementById('heroImage').src = c.Hero_Image_URL;
-      if (c.Alamat) document.getElementById('footerAddress').innerHTML = `<i class="fa-solid fa-location-dot mr-1"></i> ${c.Alamat}`;
-      const wa = String(c.WhatsApp || '6281278901234').replace(/[^0-9]/g, '');
+      if (c.tagline || c.Hero_Title) document.getElementById('heroTitle').textContent = c.tagline || c.Hero_Title;
+      if (c.sub_tagline || c.Hero_Subtitle) document.getElementById('heroSubtitle').textContent = c.sub_tagline || c.Hero_Subtitle;
+      if (c.hero_image_url || c.Hero_Image_URL) document.getElementById('heroImage').src = c.hero_image_url || c.Hero_Image_URL;
+      if (c.address || c.Alamat) document.getElementById('footerAddress').innerHTML = `<i class="fa-solid fa-location-dot mr-1"></i> ${c.address || c.Alamat}`;
+
+      const wa = getWaNumber();
       document.getElementById('heroWaBtn').href = `https://wa.me/${wa}`;
       document.getElementById('footerWaBtn').href = `https://wa.me/${wa}`;
     }
+
 
     function renderMenu(category) {
       document.getElementById('menuLoader').classList.add('hidden');
